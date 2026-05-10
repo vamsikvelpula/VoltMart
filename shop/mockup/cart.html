@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your cart — VoltMart</title>
+  <link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="index.html">Volt<span>Mart</span></a>
+    <form class="search" onsubmit="event.preventDefault();">
+      <input type="search" placeholder="Search phones, laptops, plans...">
+      <button type="submit">Search</button>
+    </form>
+    <nav class="nav">
+      <a href="login.html">Sign in</a>
+      <a href="signup.html">Create account</a>
+      <a href="cart.html">Cart <span class="cart-badge">2</span></a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Your cart</h1>
+
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="img">📱</span>
+            <a href="product.html">iPhone 15 Pro</a>
+            <div style="color:var(--muted);font-size:12px;margin-left:68px;">Smartphones</div>
+          </td>
+          <td>$999.00</td>
+          <td>
+            <input class="qty-input" type="number" min="0" value="1">
+          </td>
+          <td><strong>$999.00</strong></td>
+          <td><a href="#" style="color:var(--error);font-size:13px;">Remove</a></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="img">🎧</span>
+            <a href="product.html">AirPods Pro (2nd gen)</a>
+            <div style="color:var(--muted);font-size:12px;margin-left:68px;">Accessories</div>
+          </td>
+          <td>$249.00</td>
+          <td>
+            <input class="qty-input" type="number" min="0" value="1">
+          </td>
+          <td><strong>$249.00</strong></td>
+          <td><a href="#" style="color:var(--error);font-size:13px;">Remove</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="cart-summary">
+      <div>
+        <a class="btn btn-ghost" href="index.html">← Continue shopping</a>
+      </div>
+      <div style="text-align:right;">
+        <div style="color:var(--muted);font-size:14px;">Subtotal (2 items)</div>
+        <div class="total">$1,248.00</div>
+        <a class="btn" href="checkout.html" style="margin-top:8px;">Proceed to checkout</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>© 2026 VoltMart Mock</div>
+  </footer>
+  <script src="chatbot.js?v=18" defer></script>
+</body>
+</html>

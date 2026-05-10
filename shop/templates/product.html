@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iPhone 15 Pro — VoltMart</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/">Volt<span>Mart</span></a>
+    <form class="search" onsubmit="event.preventDefault();">
+      <input type="search" placeholder="Search phones, laptops, plans...">
+      <button type="submit">Search</button>
+    </form>
+    <nav class="nav">
+      <a href="/login">Sign in</a>
+      <a href="/signup">Create account</a>
+      <a href="/cart">Cart <span class="cart-badge">2</span></a>
+    </nav>
+  </header>
+
+  <div class="cat-bar">
+    <a href="/category/Smartphones">Smartphones</a>
+    <a href="/category/Laptops">Laptops</a>
+    <a href="/category/Accessories">Accessories</a>
+    <a href="/category/Internet">Internet & 5G</a>
+    <a href="#">Deals</a>
+    <a href="#">Trade-in</a>
+    <a href="#">Support</a>
+  </div>
+
+  <main class="container">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">
+      <a href="/">Home</a> ›
+      <a href="/category/Smartphones">Smartphones</a> ›
+      iPhone 15 Pro
+    </div>
+
+    <div class="product-detail">
+      <div class="gallery">📱</div>
+      <div>
+        <span class="cat-tag">Smartphones</span>
+        <h1>iPhone 15 Pro</h1>
+        <div class="price-big">$999.00</div>
+        <p class="desc">
+          The iPhone 15 Pro features a 6.1-inch Super Retina XDR display, the powerful A17 Pro chip,
+          and a pro camera system in titanium. 128GB storage. Free shipping & 30-day returns.
+        </p>
+
+        <div class="qty-row">
+          <label for="qty">Quantity:</label>
+          <input id="qty" type="number" min="1" value="1">
+        </div>
+
+        <form onsubmit="event.preventDefault(); window.location='cart.html';">
+          <button class="btn" type="submit" style="margin-right:8px;">Add to cart</button>
+          <a class="btn btn-ghost" href="/cart">Buy now</a>
+        </form>
+
+        <ul style="margin-top:24px;padding-left:18px;color:#374151;font-size:14px;">
+          <li>In stock — ships in 1–2 business days</li>
+          <li>Free shipping on orders over $50</li>
+          <li>1-year manufacturer warranty</li>
+          <li>30-day money-back guarantee</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>© 2026 VoltMart Mock</div>
+  </footer>
+  <script src="/static/chatbot.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — VoltMart</title>
+  <link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="index.html">Volt<span>Mart</span></a>
+    <nav class="nav" style="margin-left:auto;">
+      <span style="color:#9ca3af;font-size:13px;">Secure checkout 🔒</span>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Checkout</h1>
+
+    <form id="checkout-form">
+      <div class="checkout-grid">
+        <div>
+          <div class="card" style="margin-bottom:16px;">
+            <h2 style="margin:0 0 16px;font-size:18px;">Shipping address</h2>
+            <div class="field">
+              <label>Full name</label>
+              <input id="full-name" type="text" required placeholder="Jane Doe" value="tester">
+            </div>
+            <div class="field">
+              <label>Street address</label>
+              <input type="text" required placeholder="123 Main St, Apt 4B" value="8810 Saddlehorn Dr">
+            </div>
+            <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;">
+              <div class="field">
+                <label>City</label>
+                <input type="text" required value="Irving">
+              </div>
+              <div class="field">
+                <label>State</label>
+                <input type="text" required value="TX">
+              </div>
+              <div class="field">
+                <label>ZIP</label>
+                <input type="text" required value="75063">
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin:0 0 16px;font-size:18px;">Payment</h2>
+            <div class="field">
+              <label>Card number</label>
+              <input type="text" required placeholder="1234 5678 9012 3456" inputmode="numeric" value="4111 1111 1111 1111">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="field">
+                <label>Expiry (MM/YY)</label>
+                <input type="text" required placeholder="12/28" value="12/30">
+              </div>
+              <div class="field">
+                <label>CVC</label>
+                <input type="text" required placeholder="123" value="123">
+              </div>
+            </div>
+            <div style="color:var(--muted);font-size:12px;margin-top:8px;">
+              🔒 This is a mock checkout. No payment is processed.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2 style="margin:0 0 16px;font-size:18px;">Order summary</h2>
+            <ul class="summary-list">
+              <li><span>iPhone 15 Pro × 1</span><span>$999.00</span></li>
+              <li><span>AirPods Pro × 1</span><span>$249.00</span></li>
+            </ul>
+            <div class="summary-row"><span>Subtotal</span><span>$1,248.00</span></div>
+            <div class="summary-row"><span>Shipping</span><span>FREE</span></div>
+            <div class="summary-row"><span>Tax (estimated)</span><span>$103.46</span></div>
+            <div class="summary-row total"><span>Total</span><span>$1,351.46</span></div>
+            <button class="btn btn-block" type="submit" style="margin-top:16px;">Place order</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div>© 2026 VoltMart Mock</div>
+  </footer>
+
+  <script>
+    // Mock cart contents — same as cart.html
+    const CART_ITEMS = [
+      { name: "iPhone 15 Pro", emoji: "📱", category: "Smartphones", quantity: 1, price: 999.00 },
+      { name: "AirPods Pro (2nd gen)", emoji: "🎧", category: "Accessories", quantity: 1, price: 249.00 }
+    ];
+
+    document.getElementById("checkout-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("full-name").value.trim() || "friend";
+      const subtotal = CART_ITEMS.reduce((s, i) => s + i.price * i.quantity, 0);
+      const tax = +(subtotal * 0.0829).toFixed(2);
+      const total = +(subtotal + tax).toFixed(2);
+      const orderNumber = "VM-2026-" + String(Math.floor(10000 + Math.random() * 89999));
+      localStorage.setItem("voltmart_last_order", JSON.stringify({
+        name, items: CART_ITEMS, subtotal, tax, total, orderNumber
+      }));
+      window.location = "order.html";
+    });
+  </script>
+  <script src="chatbot.js?v=18" defer></script>
+</body>
+</html>

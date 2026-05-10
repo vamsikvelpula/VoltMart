@@ -1,0 +1,6 @@
+.env
+admin_logins.json
+admin_logins.txt
+chat_history/
+__pycache__/
+*.pyc

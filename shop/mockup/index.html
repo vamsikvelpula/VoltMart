@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoltMart — Phones, Laptops & Internet</title>
+  <link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="index.html">Volt<span>Mart</span></a>
+    <form class="search" onsubmit="event.preventDefault();">
+      <input type="search" placeholder="Search phones, laptops, plans...">
+      <button type="submit">Search</button>
+    </form>
+    <nav class="nav">
+      <a href="login.html">Sign in</a>
+      <a href="signup.html">Create account</a>
+      <a href="cart.html">Cart <span class="cart-badge">2</span></a>
+    </nav>
+  </header>
+
+  <div class="cat-bar">
+    <a href="category.html?c=Smartphones">Smartphones</a>
+    <a href="category.html?c=Laptops">Laptops</a>
+    <a href="category.html?c=Accessories">Accessories</a>
+    <a href="category.html?c=Internet">Internet & 5G</a>
+    <a href="#">Deals</a>
+    <a href="#">Trade-in</a>
+    <a href="#">Support</a>
+  </div>
+
+  <main class="container">
+    <div id="welcome-banner" class="welcome-banner" style="display:none;"></div>
+
+    <section class="hero">
+      <h1>Upgrade your tech today.</h1>
+      <p>The latest smartphones, laptops, and home internet — at prices that make sense. Free shipping on orders over $50.</p>
+      <a class="btn" href="category.html?c=Smartphones">Shop Smartphones</a>
+    </section>
+
+    <h2 class="section-title">Shop by category</h2>
+    <div class="cat-grid">
+      <a class="cat-tile" href="category.html?c=Smartphones">
+        <div class="emoji">📱</div>
+        <h3>Smartphones</h3>
+        <p>iPhone, Galaxy, Pixel & more</p>
+      </a>
+      <a class="cat-tile" href="category.html?c=Laptops">
+        <div class="emoji">💻</div>
+        <h3>Laptops</h3>
+        <p>MacBook, XPS, ThinkPad</p>
+      </a>
+      <a class="cat-tile" href="category.html?c=Accessories">
+        <div class="emoji">🎧</div>
+        <h3>Accessories</h3>
+        <p>Earbuds, chargers, cases</p>
+      </a>
+      <a class="cat-tile" href="category.html?c=Internet">
+        <div class="emoji">📡</div>
+        <h3>Internet & 5G</h3>
+        <p>Home internet & hotspots</p>
+      </a>
+    </div>
+
+    <h2 class="section-title">
+      Featured deals
+      <a href="category.html?c=Smartphones">View all →</a>
+    </h2>
+    <div class="product-grid">
+      <a class="product-card" href="product.html">
+        <div class="img">📱</div>
+        <div class="body">
+          <div class="cat">Smartphones</div>
+          <div class="name">iPhone 15 Pro</div>
+          <div class="price">$999.00</div>
+        </div>
+      </a>
+      <a class="product-card" href="product.html">
+        <div class="img">📱</div>
+        <div class="body">
+          <div class="cat">Smartphones</div>
+          <div class="name">Samsung Galaxy S24 Ultra</div>
+          <div class="price">$1,199.00</div>
+        </div>
+      </a>
+      <a class="product-card" href="product.html">
+        <div class="img">💻</div>
+        <div class="body">
+          <div class="cat">Laptops</div>
+          <div class="name">MacBook Pro 14"</div>
+          <div class="price">$1,999.00</div>
+        </div>
+      </a>
+      <a class="product-card" href="product.html">
+        <div class="img">💻</div>
+        <div class="body">
+          <div class="cat">Laptops</div>
+          <div class="name">Dell XPS 15</div>
+          <div class="price">$1,799.00</div>
+        </div>
+      </a>
+      <a class="product-card" href="product.html">
+        <div class="img">🎧</div>
+        <div class="body">
+          <div class="cat">Accessories</div>
+          <div class="name">AirPods Pro (2nd gen)</div>
+          <div class="price">$249.00</div>
+        </div>
+      </a>
+      <a class="product-card" href="product.html">
+        <div class="img">🔌</div>
+        <div class="body">
+          <div class="cat">Accessories</div>
+          <div class="name">Anker 65W USB-C Charger</div>
+          <div class="price">$39.99</div>
+        </div>
+      </a>
+      <a class="product-card" href="product.html">
+        <div class="img">📡</div>
+        <div class="body">
+          <div class="cat">Internet</div>
+          <div class="name">Home Internet 1 Gbps</div>
+          <div class="price">$90.00<small style="font-weight:400;color:#6b7280;">/mo</small></div>
+        </div>
+      </a>
+      <a class="product-card" href="product.html">
+        <div class="img">📡</div>
+        <div class="body">
+          <div class="cat">Internet</div>
+          <div class="name">5G Mobile Hotspot Plan</div>
+          <div class="price">$50.00<small style="font-weight:400;color:#6b7280;">/mo</small></div>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>© 2026 VoltMart Mock. <a href="#">About</a> <a href="#">Help</a> <a href="#">Privacy</a></div>
+  </footer>
+  <script src="chatbot.js?v=18" defer></script>
+</body>
+</html>

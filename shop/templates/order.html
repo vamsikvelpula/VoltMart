@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order confirmed — VoltMart</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/">Volt<span>Mart</span></a>
+    <nav class="nav" style="margin-left:auto;">
+      <a href="/">Continue shopping</a>
+    </nav>
+  </header>
+
+  <main class="container" style="max-width:720px;">
+    <div class="card" style="text-align:center;">
+      <div style="font-size:64px;">🎉</div>
+      <h1 id="greeting" style="margin:8px 0;">Hey there, your order is placed!</h1>
+      <p class="sub">Thanks for shopping with VoltMart. A confirmation has been sent to your email.</p>
+
+      <h2 style="text-align:left;font-size:16px;margin:24px 0 8px;">Items in your order</h2>
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="order-items"></tbody>
+      </table>
+
+      <div style="text-align:left;background:#fafafa;padding:16px;border-radius:8px;margin:24px 0;">
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);">
+          <span>Order number</span>
+          <strong id="order-number" style="color:var(--ink);">—</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--muted);">
+          <span>Subtotal</span>
+          <strong id="order-subtotal" style="color:var(--ink);">—</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--muted);">
+          <span>Tax</span>
+          <strong id="order-tax" style="color:var(--ink);">—</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:14px;">
+          <span><strong>Total</strong></span>
+          <strong id="order-total" style="color:var(--ink);font-size:18px;">—</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--muted);">
+          <span>Estimated delivery</span>
+          <strong id="order-eta" style="color:var(--ink);">—</strong>
+        </div>
+      </div>
+
+      <a class="btn btn-block" href="/">Continue shopping</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>© 2026 VoltMart Mock</div>
+  </footer>
+
+  <script>
+    function fmt(n) { return "$" + n.toFixed(2); }
+
+    const raw = localStorage.getItem("voltmart_last_order");
+    const order = raw ? JSON.parse(raw) : {
+      name: "friend",
+      items: [
+        { name: "iPhone 15 Pro", emoji: "📱", category: "Smartphones", quantity: 1, price: 999.00 },
+        { name: "AirPods Pro (2nd gen)", emoji: "🎧", category: "Accessories", quantity: 1, price: 249.00 }
+      ],
+      subtotal: 1248.00, tax: 103.46, total: 1351.46,
+      orderNumber: "VM-2026-00417"
+    };
+
+    document.getElementById("greeting").textContent = `Hey ${order.name}, your order is placed!`;
+    document.getElementById("order-number").textContent = "#" + order.orderNumber;
+    document.getElementById("order-subtotal").textContent = fmt(order.subtotal);
+    document.getElementById("order-tax").textContent = fmt(order.tax);
+    document.getElementById("order-total").textContent = fmt(order.total);
+
+    const eta1 = new Date(); eta1.setDate(eta1.getDate() + 3);
+    const eta2 = new Date(); eta2.setDate(eta2.getDate() + 5);
+    const opts = { month: "short", day: "numeric" };
+    document.getElementById("order-eta").textContent =
+      `${eta1.toLocaleDateString("en-US", opts)} – ${eta2.toLocaleDateString("en-US", opts)}`;
+
+    const tbody = document.getElementById("order-items");
+    order.items.forEach(item => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>
+          <span class="img">${item.emoji}</span>
+          ${item.name}
+          <div style="color:var(--muted);font-size:12px;margin-left:68px;">${item.category}</div>
+        </td>
+        <td>${item.quantity}</td>
+        <td>${fmt(item.price)}</td>
+        <td><strong>${fmt(item.price * item.quantity)}</strong></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  </script>
+  <script src="/static/chatbot.js" defer></script>
+</body>
+</html>

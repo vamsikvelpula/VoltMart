@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — VoltMart</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/">Volt<span>Mart</span></a>
+    <form class="search" onsubmit="event.preventDefault();">
+      <input type="search" placeholder="Search phones, laptops, plans...">
+      <button type="submit">Search</button>
+    </form>
+    <nav class="nav">
+      <a href="/signup">Create account</a>
+      <a href="/cart">Cart</a>
+    </nav>
+  </header>
+
+  <main class="container-sm">
+    <div class="card">
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in to continue shopping.</p>
+
+      <div id="login-error" class="alert alert-error" style="display:none;"></div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="email">Username or email</label>
+          <input id="email" name="email" type="text" required autocomplete="username" placeholder="username">
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="Enter password">
+          <div class="field-hint" style="text-align:right;">
+            <a href="#">Forgot password?</a>
+          </div>
+        </div>
+
+        <button class="btn btn-block" type="submit">Sign in</button>
+
+        <div class="form-foot">
+          New to VoltMart? <a href="/signup">Create an account</a>
+        </div>
+      </form>
+
+      <script>
+        document.getElementById("login-form").addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const u = document.getElementById("email").value.trim();
+          const p = document.getElementById("password").value;
+          const err = document.getElementById("login-error");
+          err.style.display = "none";
+          try {
+            const res = await fetch("http://localhost:5050/login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ username: u, password: p }),
+            });
+            const data = await res.json();
+            if (res.ok && data.ok) {
+              localStorage.setItem("voltmart_user", JSON.stringify(data.user));
+              window.location = "index.html";
+            } else {
+              err.textContent = data.error || "Invalid username or password.";
+              err.style.display = "block";
+            }
+          } catch (ex) {
+            err.textContent = "Login service unreachable. Please start the assistant server and try again.";
+            err.style.display = "block";
+          }
+        });
+      </script>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>© 2026 VoltMart Mock</div>
+  </footer>
+  <script src="/static/chatbot.js" defer></script>
+</body>
+</html>
